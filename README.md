@@ -35,7 +35,7 @@ flowchart LR
     D --> E[CLS + mean pool]
     E --> F[5 sigmoid outputs<br/>NORM MI STTC CD HYP]
 
-    subgraph Pre-training, no labels
+    subgraph PT["Pre-training, no labels"]
       P1[Hide 60% of patches] --> P2[Encoder sees the rest]
       P2 --> P3[Small decoder rebuilds<br/>the hidden waveform]
     end
