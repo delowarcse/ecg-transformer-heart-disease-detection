@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ecgdx"
+version = "0.1.0"
+description = "ECG deep learning on PTB-XL: a Transformer with masked-autoencoder pre-training vs. a 1D ResNet, with label-efficiency study, calibration and integrated-gradients explanations."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "delowarcse" }]
+keywords = ["ecg", "deep-learning", "transformer", "self-supervised-learning", "masked-autoencoder", "ptb-xl", "explainable-ai"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+  "torch>=2.2",
+  "numpy>=1.26",
+  "pandas>=2.0",
+  "scikit-learn>=1.3",
+  "matplotlib>=3.7",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "wfdb>=4.1"]
+
+[project.scripts]
+ecgdx = "ecgdx.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ecgdx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

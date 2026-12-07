@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# PTB-XL download and cached arrays (re-create with `ecgdx prepare`)
+data/
+
+# Checkpoints and logs
+runs/
+*.pt
+results/**/*.npz

@@ -1,0 +1,10 @@
+# 1D ResNet baseline.
+model: resnet
+model_args: {widths: [64, 128, 128, 256], blocks_per_stage: 2}
+steps: 2500
+batch_size: 128
+lr: 1.0e-3
+weight_decay: 0.01
+warmup_steps: 200
+eval_every: 100
+patience: 8

@@ -1,0 +1,11 @@
+# Self-supervised masked-autoencoder pre-training on the training folds (labels unused).
+name: mae
+model: transformer
+model_args: {patch_len: 25, d_model: 128, depth: 6, heads: 4}
+mask_ratio: 0.6
+steps: 3000
+batch_size: 128
+lr: 1.0e-3
+weight_decay: 0.05
+warmup_steps: 200
+eval_every: 250

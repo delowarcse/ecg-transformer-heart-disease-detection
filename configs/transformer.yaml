@@ -1,0 +1,11 @@
+# ECG Transformer classifier. Used both from scratch and initialised from the MAE encoder
+# (--init-from runs/mae/encoder.pt), with the same budget so the comparison is fair.
+model: transformer
+model_args: {patch_len: 25, d_model: 128, depth: 6, heads: 4}
+steps: 2500
+batch_size: 128
+lr: 5.0e-4
+weight_decay: 0.05
+warmup_steps: 200
+eval_every: 100
+patience: 8
